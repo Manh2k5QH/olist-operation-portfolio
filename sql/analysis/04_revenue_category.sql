@@ -1,8 +1,8 @@
 -- ============================================================================
--- ANALYSIS: Revenue, Category & Payment Analytics
+-- ANALYSIS: Merchandise Value, Category & Payment Analytics
 -- ============================================================================
 -- Business Questions:
---   Q1. Monthly revenue trend with running totals and MoM growth
+--   Q1. Monthly item GMV trend with running totals and MoM growth
 --   Q2. Category Pareto analysis (cumulative GMV %)
 --   Q3. Category freight exposure ranking
 --   Q4. Payment method distribution and analysis
@@ -11,7 +11,7 @@
 -- ============================================================================
 
 -- =========================================
--- Q1: Monthly Revenue Trend with Running Total & MoM Growth
+-- Q1: Monthly Item GMV Trend with Running Total & MoM Growth
 -- =========================================
 WITH finance AS (
     SELECT order_id, SUM(price) AS gmv
@@ -62,7 +62,7 @@ ORDER BY order_month;
 
 -- =========================================
 -- Q2: Category Pareto Analysis (Cumulative GMV %)
--- Demonstrates the concentration of revenue across categories
+-- Demonstrates the concentration of item GMV across categories
 -- =========================================
 WITH category_gmv AS (
     SELECT
@@ -91,7 +91,7 @@ ORDER BY gmv DESC;
 
 -- =========================================
 -- Q3: Category Freight Exposure Ranking
--- Identifies categories with highest logistics cost burden
+-- Identifies categories with highest customer freight-charge share
 -- =========================================
 SELECT
     category,

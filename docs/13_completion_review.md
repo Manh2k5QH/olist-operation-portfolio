@@ -2,6 +2,8 @@
 
 Reviewed 27 November 2026. Scope: historical BA/DA portfolio and local Power BI handoff.
 
+**28 November review:** the [latest analytical review](18_analytical_review.md) supersedes this date's release identification and records the same-day distribution correction, 33-query rerun, actual commercial extension and corrected diagrams. Desktop engine/relocation results below remain historical executions from 27 November.
+
 ## Verdict
 
 The finite local remediation and acceptance work is closed for the historical portfolio: governed SQL/evidence, native DAX, five distinct report pages, editable diagrams, requirements traceability, README, executive memo, relocated refresh and release identification. This is a reviewable BA/DA case study, with explicit decision logic and reproducible evidence.

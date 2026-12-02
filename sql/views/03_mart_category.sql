@@ -6,7 +6,7 @@
 -- Grain:     One row per translated category (74 categories + 'Unknown')
 -- Design:    Translates Portuguese category names to English. Products with
 --            NULL category are mapped to 'Unknown' (610 products, ~1,603 items).
---            Freight share is labeled as a cost signal, NOT margin.
+--            Freight share describes customer charges, NOT operating cost or margin.
 -- ============================================================================
 
 CREATE OR REPLACE VIEW mart_category AS
@@ -44,7 +44,7 @@ SELECT
     AVG(i.price)                AS avg_price,
     AVG(i.freight_value)        AS avg_freight,
 
-    -- Freight share: logistics cost signal, NOT profit margin
+    -- Freight share: customer charge share, NOT operating cost or margin
     SUM(i.freight_value) / NULLIF(SUM(i.price) + SUM(i.freight_value), 0)
         AS freight_share
 

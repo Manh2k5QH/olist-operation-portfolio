@@ -106,9 +106,23 @@ def check_join_grains_and_calendar():
     connection.close()
 
 
+def check_delivery_distribution_includes_same_day():
+    connection = duckdb.connect()
+    connection.execute("""
+        CREATE VIEW mart_order_delivery AS
+        SELECT * FROM (VALUES (0), (2), (-1), (NULL)) t(delivery_days)
+    """)
+    sql = (ROOT/'sql/analysis/02_delivery_analysis.sql').read_text(encoding='utf-8')
+    distribution = connection.execute(connection.extract_statements(sql)[2]).fetchone()
+    # Valid 0- and 2-day deliveries give mean/median 1; negative and null stay out.
+    assert distribution == (0.2, 0.5, 1.0, 1.5, 1.8, 1.9, 1.0, 0, 2), distribution
+    connection.close()
+
+
 if __name__ == '__main__':
     import os
     os.chdir(ROOT)
     check_sla_boundaries()
     check_join_grains_and_calendar()
+    check_delivery_distribution_includes_same_day()
     check(duckdb.connect())

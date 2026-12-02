@@ -1,5 +1,7 @@
 # Metric and visual lineage
 
+**28 November provenance clarification:** native Power Query reads CSV files directly; DuckDB marts supply independent validation, not the report's ingestion source. The 27 measure definitions remain unchanged in this review. The [corrected lineage diagram](../images/diagram-data-lineage.png) separates these paths.
+
 Reviewed 27 November 2026 against the native project source. The authoritative editable source is the locally retained PBIP source, project.SemanticModel (see [exported DAX](../dax/measures.md)) and project.Report (see [exported DAX](../dax/measures.md)). Only the final native report is included in this public package.
 
 The native model defines **27 measures**. The mapping below enumerates every definition and its direct query references in the current report. A measure may be used transitively by another measure even when it has no direct visual reference. A structural reference check establishes that visual queries name existing measures. Desktop rendering and selected filter checks are recorded in [the UAT register](14_dashboard_uat.md).

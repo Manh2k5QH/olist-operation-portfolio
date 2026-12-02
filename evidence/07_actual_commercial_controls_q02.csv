@@ -1,0 +1,6 @@
+order_status,orders_without_items,recorded_payments
+unavailable,603,124339.02
+canceled,164,37337.87
+created,5,688.10
+invoiced,2,149.23
+shipped,1,77.73

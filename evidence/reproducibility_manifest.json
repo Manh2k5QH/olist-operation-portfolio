@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-26T18:13:00.980634+00:00",
+  "generated_at_utc": "2026-11-28T11:05:51.575855+00:00",
   "python_version": "3.12.14",
   "duckdb_version": "2.0.1",
   "sla_definition": "Delivered calendar date later than estimated calendar date",
@@ -70,7 +70,7 @@
     },
     {
       "path": "sql/analysis/02_delivery_analysis.sql",
-      "sha256": "e2915325880c2a8a553328d3710ee85675a443604afb3c90902b3343b6da4c1a"
+      "sha256": "2d72198312c89e69c06756be9c3de7159ab726f26af81d83126fe19749b18418"
     },
     {
       "path": "sql/analysis/03_customer_analysis.sql",
@@ -78,7 +78,7 @@
     },
     {
       "path": "sql/analysis/04_revenue_category.sql",
-      "sha256": "1756ca5c393002793994ee3beb4c4f31aa83538b884ac96b823465e3c280e64a"
+      "sha256": "6bb0b1e49c939fb99b936e6a001c082355494282bf0a379816901e140e03b474"
     },
     {
       "path": "sql/analysis/05_seller_performance.sql",
@@ -89,22 +89,26 @@
       "sha256": "a4c55c4347c7c6916fdb9f8dc3bf3e5c24cc3899ff271814e267514c206b7638"
     },
     {
+      "path": "sql/analysis/07_actual_commercial_controls.sql",
+      "sha256": "b78840e40b08173c7243e4db3f0c4c491edbc5647676b9eee60c5ec8a226ba79"
+    },
+    {
       "path": "sql/views/01_stg_orders.sql",
       "sha256": "f3486642300f4d0e8e7c4453a5015cc3c7b83f32025318869eefc45344cbacea"
     },
     {
       "path": "sql/views/02_mart_order_delivery.sql",
-      "sha256": "31a3c3f4be1be0d0398444fedb8a7eb06f07f5214ecec89686569f592fac7f0c"
+      "sha256": "2f52f14fe1cd531b43d5c88bb7f40b49e0f2eee2a622e345b97e86a486391054"
     },
     {
       "path": "sql/views/03_mart_category.sql",
-      "sha256": "709743872b8ca7ad780cc159b569a70e043beda365c8dd975003e969696317e8"
+      "sha256": "03c3eb7cbe25cf2231652052e781cd31dbf39f7e915d44845f56887908207aaf"
     },
     {
       "path": "sql/views/04_mart_seller.sql",
       "sha256": "a7b70cf4ac9dbed2d1f46c2c1690614e6d944854b8b570763a456c0024296466"
     }
   ],
-  "delivery_export_refreshed": false,
-  "analysis_query_count": 31
+  "delivery_export_refreshed": true,
+  "analysis_query_count": 33
 }

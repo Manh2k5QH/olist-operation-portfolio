@@ -1,10 +1,10 @@
 {
-  "verified_at_utc": "2026-11-27T01:14:13.054671+00:00",
+  "verified_at_utc": "2026-12-02T13:46:33.321084+00:00",
   "scope": "Historical BA/DA portfolio; complete business/operational acceptance is not claimed.",
   "report": {
     "path": "project.pbix",
-    "sha256": "75232315be1e1d3322af78edd979fdf196f4ca67ea47816a71024c69bff95f86",
-    "bytes": 55481247,
+    "sha256": "89c95f54c739d6348d3a373502f6e7f3e62bc22edea9b31d7f8c763f57fa0a88",
+    "bytes": 55477320,
     "saved_by": "Power BI Desktop native Save",
     "native_source": "project.pbip"
   },
@@ -31,28 +31,38 @@
   "screenshots": {
     "images\\dashboard-overview.png": {
       "sha256": "db044e95b0ceca7ce2c17f814565ced63a1fafeabc2983e31c5fbd2bb2b80782",
-      "bytes": 230540
+      "bytes": 230540,
+      "captured_local_date": "2026-11-27",
+      "scope": "Actual Desktop preview; scrollable visual viewports may show a subset of rows or months."
     },
     "images\\dashboard-sales.png": {
       "sha256": "8b38b5885ac67c4b6ea7b0e16615250752385072409ec0ca8cd10c0e82f475b6",
-      "bytes": 265444
+      "bytes": 265444,
+      "captured_local_date": "2026-11-27",
+      "scope": "Actual Desktop preview; scrollable visual viewports may show a subset of rows or months."
     },
     "images\\dashboard-customers.png": {
-      "sha256": "689cce6249f61ac0f428d75c5b933b0e2b46b96a4bbe315a0c1ab789d1242c17",
-      "bytes": 240188
+      "sha256": "ffa3e5f55e411b536bbc3ca7fe8ef373446dc159253e582de004aec87f91548a",
+      "bytes": 276540,
+      "captured_local_date": "2026-11-28",
+      "scope": "Actual Desktop preview; scrollable visual viewports may show a subset of rows or months."
     },
     "images\\dashboard-delivery.png": {
-      "sha256": "d370cb54d305dc2e8df133deb464f7dbae232e55150b58ec037350a95f48bd5d",
-      "bytes": 331958
+      "sha256": "aa947287daad11843993886d3b6907088638a07428b32d4f7204cd5ca189aeb0",
+      "bytes": 383400,
+      "captured_local_date": "2026-11-28",
+      "scope": "Actual Desktop preview; scrollable visual viewports may show a subset of rows or months."
     },
     "images\\dashboard-reviews.png": {
       "sha256": "b3da4ac408d9758e05ab4ef3e0629e72025dc93d6c416bcbfdab4a04cce2d1e2",
-      "bytes": 186086
+      "bytes": 186086,
+      "captured_local_date": "2026-11-27",
+      "scope": "Actual Desktop preview; scrollable visual viewports may show a subset of rows or months."
     }
   },
   "source_manifest": {
     "path": "evidence/reproducibility_manifest.json",
-    "sha256": "cdfc65465427e1ea1fa9c4415928cfea3f6355733c8d2c9319e88740a4c20a26"
+    "sha256": "a6fa14b8aae549ece5557fc50e9cb85351e484225fb66d87abf8141a70357e0e"
   },
   "acceptance_register": "docs/14_dashboard_uat.md",
   "remaining_work": "docs/13_completion_review.md",
@@ -124,6 +134,10 @@
     "evidence/acceptance/native_cases.json": {
       "sha256": "9d53d0a1c79cb58d311e7e602b72b6a7570f80ee03c7c00ca58e2caa4400f7f5",
       "bytes": 8577
+    },
+    "evidence/acceptance/review-2026-12-02.json": {
+      "sha256": "c938435a22787ae69eaa373c247a1c813e8dc33e1b91296cd562d38b76803932",
+      "bytes": 3255
     }
   },
   "native_model_source": {
@@ -157,5 +171,42 @@
     "project.SemanticModel/definition/tables/SellerMart.tmdl": "db101b63f20a8acca5277c87f6cb5aa74b2b98102401e069359c9b91a82743a5",
     "project.SemanticModel/definition/tables/Sellers.tmdl": "d2c996d5291c722b804adb857d665b62ab9883bb4c3b14bcb7bda6fa7a789276",
     "project.SemanticModel/definition/tables/Translation.tmdl": "c40c3945be95707fe2d658cb6cd9293ac3fb69223460d077db518fc5d0e8f811"
+  },
+  "acceptance_scope": {
+    "native_engine_26_cases": {
+      "executed_local_date": "2026-11-27",
+      "rerun_in_latest_review": false
+    },
+    "relocated_desktop_refresh": {
+      "executed_local_date": "2026-11-27",
+      "rerun_in_latest_review": false
+    },
+    "latest_review": "Current PBIX structure/data readback; fresh SQL, raw-CSV monetary and BA contract checks. Historical engine acceptance is separate. See docs/18_analytical_review.md."
+  },
+  "dated_review": {
+    "path": "evidence/acceptance/review-2026-12-02.json",
+    "sha256": "c938435a22787ae69eaa373c247a1c813e8dc33e1b91296cd562d38b76803932"
+  },
+  "supplementary_artifacts": {
+    "images/diagram-as-is.png": {
+      "sha256": "feab3b66b749dc4da7b181557736dd75937724fb18d7886a1b23b9f01cffe0c7",
+      "bytes": 103549
+    },
+    "images/diagram-data-lineage.png": {
+      "sha256": "1d7290733dc800299f7fce12bef4abba95c16f89514973d2f372ea2e2a8810b6",
+      "bytes": 121440
+    },
+    "images/diagram-to-be.png": {
+      "sha256": "dcb17d2be1f13e0fb53622c42187f80e95b4c48aee872ac77dc2aed99406e691",
+      "bytes": 137289
+    },
+    "images/chart-commercial-h1.png": {
+      "sha256": "b413364972047acbc3042ce2bc9642664555931e30131b5649149529428d4e32",
+      "bytes": 55203
+    },
+    "images/chart-payment-reconciliation.png": {
+      "sha256": "5e5ed029a0e30ae3cdeb81b423f6f7d9260b3c23d2fc3815f111aaf063071740",
+      "bytes": 64994
+    }
   }
 }

@@ -1,0 +1,2 @@
+# Optional: regenerate PNG commentary charts and editable-diagram previews.
+Pillow==13.0.0

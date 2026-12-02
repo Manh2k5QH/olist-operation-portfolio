@@ -1,0 +1,673 @@
+[
+  {
+    "slug": "data-lineage",
+    "title": "Olist analytical provenance",
+    "subtitle": "Implemented paths · independent calculations checked for parity",
+    "nodes": [
+      {
+        "id": "csv",
+        "title": "Olist CSVs",
+        "sub": [
+          "8 baseline inputs",
+          "9 files supplied"
+        ],
+        "box": [
+          32,
+          248,
+          192,
+          96
+        ],
+        "kind": "dark"
+      },
+      {
+        "id": "m",
+        "title": "Power Query / M",
+        "sub": [
+          "Items + reviews → order grain",
+          "Eligible delivered-order table"
+        ],
+        "box": [
+          288,
+          144,
+          272,
+          104
+        ]
+      },
+      {
+        "id": "report",
+        "title": "DAX + Power BI",
+        "sub": [
+          "Dynamic filters and measures",
+          "Existing five-page report"
+        ],
+        "box": [
+          656,
+          144,
+          272,
+          104
+        ],
+        "kind": "focal"
+      },
+      {
+        "id": "sql",
+        "title": "DuckDB SQL",
+        "sub": [
+          "Staging + three governed marts",
+          "Order / seller / category grains"
+        ],
+        "box": [
+          288,
+          376,
+          272,
+          104
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence + controls",
+        "sub": [
+          "Reconcile populations and totals",
+          "Compare SQL with report metrics"
+        ],
+        "box": [
+          656,
+          376,
+          272,
+          104
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "csv",
+        "to": "m",
+        "points": [
+          [
+            224,
+            272
+          ],
+          [
+            256,
+            272
+          ],
+          [
+            256,
+            196
+          ],
+          [
+            288,
+            196
+          ]
+        ]
+      },
+      {
+        "from": "csv",
+        "to": "sql",
+        "points": [
+          [
+            224,
+            320
+          ],
+          [
+            256,
+            320
+          ],
+          [
+            256,
+            428
+          ],
+          [
+            288,
+            428
+          ]
+        ]
+      },
+      {
+        "from": "m",
+        "to": "report",
+        "points": [
+          [
+            560,
+            196
+          ],
+          [
+            656,
+            196
+          ]
+        ],
+        "label": "TABLES",
+        "label_at": [
+          608,
+          178
+        ]
+      },
+      {
+        "from": "sql",
+        "to": "evidence",
+        "points": [
+          [
+            560,
+            428
+          ],
+          [
+            656,
+            428
+          ]
+        ],
+        "label": "SQL CHECKS",
+        "label_at": [
+          608,
+          410
+        ]
+      },
+      {
+        "from": "report",
+        "to": "evidence",
+        "points": [
+          [
+            792,
+            248
+          ],
+          [
+            792,
+            376
+          ]
+        ],
+        "label": "PARITY",
+        "label_at": [
+          830,
+          312
+        ],
+        "dashed": true
+      }
+    ],
+    "legend": "Solid = implemented data path    Dashed = independent metric comparison",
+    "note": "Baseline: orders, customers, items, reviews, payments, products, sellers + category translation. Geolocation is excluded. SQL validates results; it does not feed the Power BI model."
+  },
+  {
+    "slug": "as-is",
+    "title": "Observed order lifecycle",
+    "subtitle": "Historical fields support event analysis · operational controls are unconfirmed",
+    "nodes": [
+      {
+        "id": "purchase",
+        "title": "Purchase recorded",
+        "sub": [
+          "Purchase timestamp"
+        ],
+        "box": [
+          32,
+          192,
+          200,
+          88
+        ],
+        "kind": "dark"
+      },
+      {
+        "id": "approval",
+        "title": "Approval recorded",
+        "sub": [
+          "Approval timestamp"
+        ],
+        "box": [
+          264,
+          192,
+          200,
+          88
+        ]
+      },
+      {
+        "id": "handoff",
+        "title": "Handoff recorded",
+        "sub": [
+          "Carrier timestamp"
+        ],
+        "box": [
+          496,
+          192,
+          200,
+          88
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Delivery recorded",
+        "sub": [
+          "Delivery timestamp"
+        ],
+        "box": [
+          728,
+          192,
+          200,
+          88
+        ],
+        "kind": "focal"
+      },
+      {
+        "id": "review",
+        "title": "Review observation",
+        "sub": [
+          "Optional · order-linked",
+          "May precede delivery"
+        ],
+        "box": [
+          496,
+          384,
+          200,
+          88
+        ]
+      },
+      {
+        "id": "eta",
+        "title": "Estimated delivery",
+        "sub": [
+          "Promise calendar date",
+          "Same date = on time"
+        ],
+        "box": [
+          728,
+          384,
+          200,
+          88
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "purchase",
+        "to": "approval",
+        "points": [
+          [
+            232,
+            236
+          ],
+          [
+            264,
+            236
+          ]
+        ]
+      },
+      {
+        "from": "approval",
+        "to": "handoff",
+        "points": [
+          [
+            464,
+            236
+          ],
+          [
+            496,
+            236
+          ]
+        ]
+      },
+      {
+        "from": "handoff",
+        "to": "delivery",
+        "points": [
+          [
+            696,
+            236
+          ],
+          [
+            728,
+            236
+          ]
+        ]
+      },
+      {
+        "from": "purchase",
+        "to": "review",
+        "points": [
+          [
+            132,
+            280
+          ],
+          [
+            132,
+            428
+          ],
+          [
+            496,
+            428
+          ]
+        ],
+        "label": "ORDER ID",
+        "label_at": [
+          320,
+          410
+        ],
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "eta",
+        "to": "delivery",
+        "points": [
+          [
+            828,
+            384
+          ],
+          [
+            828,
+            280
+          ]
+        ],
+        "label": "COMPARE DATE",
+        "label_at": [
+          768,
+          332
+        ],
+        "dashed": true
+      }
+    ],
+    "legend": "Solid = lifecycle sequence    Dashed = analytical link, not an event sequence",
+    "note": "Timestamp completeness and ordering require quality checks. Reviews are not a prerequisite for analysis. Seller preparation, carrier ownership and live exception controls need stakeholder evidence."
+  },
+  {
+    "slug": "to-be",
+    "title": "Proposed exception pilot",
+    "subtitle": "Design for stakeholder validation · not an implemented operating process",
+    "nodes": [
+      {
+        "id": "feed",
+        "title": "Receive status feed",
+        "sub": [
+          "Order events + source time"
+        ],
+        "box": [
+          32,
+          144,
+          216,
+          88
+        ],
+        "kind": "dark"
+      },
+      {
+        "id": "ready",
+        "title": "Ready to evaluate?",
+        "sub": [
+          "Feed / rules / owners"
+        ],
+        "box": [
+          316,
+          124,
+          272,
+          128
+        ],
+        "kind": "focal",
+        "shape": "decision"
+      },
+      {
+        "id": "pause",
+        "title": "Pause and resolve",
+        "sub": [
+          "Resolve readiness gap"
+        ],
+        "box": [
+          712,
+          144,
+          216,
+          88
+        ]
+      },
+      {
+        "id": "eligible",
+        "title": "Open and at risk?",
+        "sub": [
+          "ETA + threshold"
+        ],
+        "box": [
+          316,
+          284,
+          272,
+          128
+        ],
+        "shape": "decision"
+      },
+      {
+        "id": "case",
+        "title": "Upsert and act",
+        "sub": [
+          "One case per order",
+          "Owner due + action log"
+        ],
+        "box": [
+          712,
+          304,
+          216,
+          88
+        ]
+      },
+      {
+        "id": "monitor",
+        "title": "Resolved?",
+        "sub": [
+          "Recheck / escalate"
+        ],
+        "box": [
+          712,
+          452,
+          216,
+          112
+        ],
+        "shape": "decision"
+      },
+      {
+        "id": "close",
+        "title": "Close and evaluate",
+        "sub": [
+          "Outcome + burden",
+          "Compare; revise / stop"
+        ],
+        "box": [
+          344,
+          464,
+          216,
+          88
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "feed",
+        "to": "ready",
+        "points": [
+          [
+            248,
+            188
+          ],
+          [
+            316,
+            188
+          ]
+        ]
+      },
+      {
+        "from": "ready",
+        "to": "pause",
+        "points": [
+          [
+            588,
+            188
+          ],
+          [
+            712,
+            188
+          ]
+        ],
+        "label": "NO",
+        "label_at": [
+          636,
+          170
+        ]
+      },
+      {
+        "from": "ready",
+        "to": "eligible",
+        "points": [
+          [
+            452,
+            252
+          ],
+          [
+            452,
+            284
+          ]
+        ],
+        "label": "YES",
+        "label_at": [
+          478,
+          268
+        ]
+      },
+      {
+        "from": "eligible",
+        "to": "ready",
+        "points": [
+          [
+            316,
+            348
+          ],
+          [
+            288,
+            348
+          ],
+          [
+            288,
+            204
+          ],
+          [
+            350,
+            204
+          ]
+        ],
+        "label": "NO: REFRESH",
+        "label_at": [
+          232,
+          276
+        ],
+        "dashed": true
+      },
+      {
+        "from": "eligible",
+        "to": "case",
+        "points": [
+          [
+            588,
+            348
+          ],
+          [
+            712,
+            348
+          ]
+        ],
+        "label": "YES",
+        "label_at": [
+          636,
+          330
+        ]
+      },
+      {
+        "from": "case",
+        "to": "monitor",
+        "points": [
+          [
+            820,
+            392
+          ],
+          [
+            820,
+            452
+          ]
+        ],
+        "label": "RECHECK",
+        "label_at": [
+          860,
+          444
+        ]
+      },
+      {
+        "from": "monitor",
+        "to": "case",
+        "points": [
+          [
+            928,
+            508
+          ],
+          [
+            944,
+            508
+          ],
+          [
+            944,
+            420
+          ],
+          [
+            848,
+            420
+          ],
+          [
+            848,
+            392
+          ]
+        ],
+        "label": "NO",
+        "label_at": [
+          912,
+          438
+        ],
+        "dashed": true
+      },
+      {
+        "from": "monitor",
+        "to": "close",
+        "points": [
+          [
+            712,
+            508
+          ],
+          [
+            560,
+            508
+          ]
+        ],
+        "label": "YES",
+        "label_at": [
+          636,
+          490
+        ]
+      },
+      {
+        "from": "close",
+        "to": "eligible",
+        "points": [
+          [
+            400,
+            464
+          ],
+          [
+            400,
+            432
+          ],
+          [
+            452,
+            432
+          ],
+          [
+            452,
+            412
+          ]
+        ],
+        "label": "REVISE RULES",
+        "label_at": [
+          340,
+          428
+        ],
+        "dashed": true
+      }
+    ],
+    "legend": "Solid = proposed case progression    Dashed = monitoring or evaluation feedback",
+    "note": "No at-risk case: evaluate again on the next refresh. A pilot requires live events, capacity and cost capture. Evaluate delivery outcomes with cancellations, unresolved orders and workload as guardrails."
+  }
+]

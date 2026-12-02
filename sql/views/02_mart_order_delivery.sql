@@ -35,7 +35,7 @@ review AS (
 ),
 
 -- CTE 3: Item financials aggregated to order level
--- GMV = SUM(price), NOT payment_value. Freight is a cost signal, not margin.
+-- GMV = SUM(price), NOT payment_value. Freight is a customer charge, not observed operating cost or margin.
 finance AS (
     SELECT
         order_id,
@@ -69,7 +69,7 @@ SELECT
     o.delivery_days,
     f.gmv,
     f.freight_value,
-    -- Freight share: cost signal, NOT profit margin
+    -- Freight share: customer charge share, NOT operating cost or margin
     f.freight_value / NULLIF(f.gmv + f.freight_value, 0)  AS freight_share,
     f.item_count,
     f.seller_count,

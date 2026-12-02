@@ -4,6 +4,8 @@ Version 3.0 · 27 November 2026 · Historical portfolio exercise · Stakeholder 
 
 Orders expose purchase, approval, carrier-handoff, customer-delivery and estimated-delivery timestamps, plus final status. Items expose a seller shipping deadline. These fields support elapsed-time analysis and final delivery classification. They do not establish how Olist staff monitored exceptions or which systems were in use.
 
+The diagram is an observed timestamp lifecycle, not an audited internal operating procedure. Review is an optional observation, not a prerequisite for snapshot inclusion or a guaranteed post-delivery event. ETA is a comparison reference. Missing events and non-delivered terminal statuses require separate coverage checks.
+
 ![Observed order lifecycle](../images/diagram-as-is.png)
 
 ## Lifecycle and control points

@@ -1,5 +1,7 @@
 # Dashboard and requirements acceptance register
 
+**28 November recheck:** the current SQL pipeline executes 33 queries, including two actual commercial controls. Same-day delivery distribution and independent raw-CSV monetary regressions pass. Current PBIX data/structure were read back and Customer/Delivery previews recaptured. The 26 native engine cases and relocated refresh below were executed on 27 November, not rerun today. See [scope and remaining limits](18_analytical_review.md).
+
 Reviewed 27 November 2026. Authoritative local sources: the locally retained PBIP source, native TMDL/PBIR and the Desktop-saved [project.pbix](../project.pbix).
 
 ## Final local acceptance

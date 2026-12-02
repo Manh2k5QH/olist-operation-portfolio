@@ -1,0 +1,72 @@
+{
+  "reviewed_local_date": "2026-12-02",
+  "recorded_at_utc": "2026-12-02T13:46:26.078834+00:00",
+  "scope": "Local offline analytical and BA contract verification; no fresh Desktop engine execution, UI certification or refresh.",
+  "checks": {
+    "commercial_exit_code": 0,
+    "native_acceptance_exit_code": 0,
+    "metrics_exit_code": 0,
+    "profiler_exit_code": 0,
+    "snapshot_verification_exit_code": 0,
+    "evidence_comparison_exit_code": 0
+  },
+  "analysis_query_count": 33,
+  "source_csv_count": 9,
+  "source_hashes": {
+    "data/olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "data/olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+    "data/olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "data/olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "data/olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "data/olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "data/olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "data/olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "data/product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+  },
+  "headline_kpi_parity": {
+    "tolerance_absolute": 1e-08,
+    "max_numeric_difference": 2.9103830456733704e-11,
+    "result": "PASS"
+  },
+  "saved_pbix": {
+    "path": "project.pbix",
+    "bytes": 55477320,
+    "sha256": "89c95f54c739d6348d3a373502f6e7f3e62bc22edea9b31d7f8c763f57fa0a88",
+    "preserved_during_review": true,
+    "pages": 5,
+    "measures": 27,
+    "baselines": {
+      "item_gmv": 13591643.700000001,
+      "payment_total": 16008872.12,
+      "eligible_deliveries": 96470,
+      "late_orders": 6534
+    }
+  },
+  "source_parity": {
+    "dax_definitions": 27,
+    "power_query_expressions": 12,
+    "visual_queries": 131,
+    "report_json_files": 139,
+    "all_match": true,
+    "source_only_sync": "Seven editable report JSON files aligned to the preserved saved report; no binary or model changes."
+  },
+  "ba_contracts": {
+    "result": "PASS",
+    "functional_requirements": 15,
+    "business_value_stories": 15,
+    "decisions": 3,
+    "nonfunctional_and_transition_records": 9,
+    "canonical_register_sha256": "b77e5dad0a68342077c48de4cb72845554ff00ac07339d49d090b810fcde8dd7"
+  },
+  "historical_acceptance": {
+    "native_26_engine_cases_date": "2026-11-27",
+    "cache_free_desktop_refresh_date": "2026-11-27",
+    "rerun_in_this_review": false
+  },
+  "refresh_parameter": "Embedded Power Query retains its authoring-machine ProjectRoot. Set it to the local repository folder before Desktop refresh.",
+  "limits": [
+    "No live pilot, sponsor sign-off, causal impact or financial-return claim.",
+    "No budget, forecast, P&L or assumed financial workbook.",
+    "Report previews retain their stated November capture dates."
+  ]
+}

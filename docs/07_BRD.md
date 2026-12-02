@@ -34,6 +34,8 @@ The current deliverable is a BA/DA portfolio containing governed SQL, evidence, 
 
 ## Nonfunctional and transition requirements
 
+MoSCoW priorities apply within each delivery stage. A Must in Pilot design (REQ-001) requires a reviewable design and readiness decision; it does not claim a deployed queue. Should/Could future capabilities remain outside the current historical delivery. The five-page native report is preserved; REQ-011 cohort evidence is SQL-only. Priority changes require the change-control record below.
+
 | ID | Requirement and acceptance evidence | Owner |
 |---|---|---|
 | NFR-001 | Baseline reproducibility. A clean dependency installation regenerates evidence and passes controls. Record source counts, input hashes and tool versions. | BI |
@@ -69,3 +71,5 @@ The snapshot cannot validate runtime latency, live event freshness, current staf
 Analytical acceptance requires reproducible control totals, null/duplicate handling and aligned source populations. Report acceptance requires filter-context parity, readable visuals and refresh evidence. Pilot acceptance requires agreed cohort/comparator, sample size, sufficient follow-up, capacity, an escalation workflow and a stopping rule. Sponsor launch approval remains pending.
 
 Change requests record business rationale, affected REQ/BR/KPI IDs, input/output populations, test impact, owner and decision. The [RTM](10_RTM.md), [user stories](08_user_stories.md), [rules](09_business_rules.md) and [pilot design](11_to_be_process.md) carry the detailed acceptance evidence.
+
+The [decision and acceptance pack](19_decision_and_acceptance.md) records D-001–D-003 options and proposed recommendations, and separates historical NFR/TR evidence from pending operational and publication gates.

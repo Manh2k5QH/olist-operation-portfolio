@@ -22,7 +22,10 @@
       "given": "ETA is within the agreed threshold and delivery is unconfirmed",
       "when": "the queue refreshes",
       "then": "one active case appears with order_id, owner, due date, threshold version and flag time",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "logistics operations lead",
+      "need": "to review one assigned case per open order approaching its estimated delivery date, with the owner, due time and trigger version",
+      "business_value": "I can prioritize pre-deadline follow-up within the staffed pilot capacity"
     },
     {
       "requirement_id": "REQ-002",
@@ -43,7 +46,10 @@
       "given": "eligible delivered orders with and without reviews",
       "when": "the period and state are selected",
       "then": "late and on-time counts, reviewed counts and mean order-level scores use the same delivery cohort",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "customer experience manager",
+      "need": "to compare order-level review scores and review coverage for late and on-time deliveries within the same selected cohort",
+      "business_value": "I can decide which delivery experience differences warrant investigation without overlooking missing reviews"
     },
     {
       "requirement_id": "REQ-003",
@@ -63,7 +69,10 @@
       "given": "states have differing rate and volume",
       "when": "the risk view is opened",
       "then": "both late count and late rate appear with denominator, threshold and missing-date coverage",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "logistics operations lead",
+      "need": "to compare states by late-delivery count and rate with eligible order volume and missing-date coverage",
+      "business_value": "I can shortlist pilot locations using both the scale and frequency of delivery exceptions"
     },
     {
       "requirement_id": "REQ-004",
@@ -84,7 +93,10 @@
       "given": "the prior calendar month has no eligible deliveries",
       "when": "a monthly change is calculated",
       "then": "the missing comparator is displayed as unavailable and sparse periods are flagged",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "BI analyst",
+      "need": "to compare delivery lateness across adjacent purchase months with eligible counts and explicit unavailable or sparse-period indicators",
+      "business_value": "I can distinguish interpretable changes from gaps in the historical baseline before escalating a trend"
     },
     {
       "requirement_id": "REQ-005",
@@ -104,7 +116,10 @@
       "given": "a seller has multiple items on one eligible order",
       "when": "the scorecard aggregates delivery outcomes",
       "then": "that seller-order counts once and the late count cannot exceed the eligible delivered count",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "seller manager",
+      "need": "to review delivery exposure aggregated once per seller-order pair alongside item merchandise amounts",
+      "business_value": "I can prioritize seller discussions using unduplicated exposure without treating participation as proof of responsibility"
     },
     {
       "requirement_id": "REQ-006",
@@ -124,7 +139,10 @@
       "given": "a seller has fewer than 30 eligible delivered orders",
       "when": "the comparison is displayed",
       "then": "the rate retains its denominator and is marked insufficient sample, with no punitive recommendation",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "seller manager",
+      "need": "to see the eligible order denominator and an insufficient-sample flag when a seller has fewer than 30 eligible deliveries",
+      "business_value": "I can defer unsupported seller comparisons and request more evidence before recommending action"
     },
     {
       "requirement_id": "REQ-007",
@@ -144,7 +162,10 @@
       "given": "a seller reaches an agreed observation threshold",
       "when": "a quality review occurs",
       "then": "a human reviews evidence and records the decision and dispute path",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "seller manager",
+      "need": "to review a new seller's evidence after an agreed observation threshold and record a human decision with a dispute path",
+      "business_value": "I can decide whether further support or a policy review is justified under an approved onboarding policy"
     },
     {
       "requirement_id": "REQ-008",
@@ -164,7 +185,10 @@
       "given": "one customer_unique_id appears on two customer_id values",
       "when": "the snapshot share is calculated",
       "then": "the person counts once in the denominator and once in the multi-order numerator",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "growth analyst",
+      "need": "to measure the share of customers with multiple created orders using customer_unique_id and an explicit observation window",
+      "business_value": "I can establish a consistent repeat-purchase baseline before deciding which retention questions need further analysis"
     },
     {
       "requirement_id": "REQ-009",
@@ -184,7 +208,10 @@
       "given": "a confirmed late order meets an approved recovery policy",
       "when": "a case is assigned",
       "then": "the action, consent, cost and outcome are recorded and duplicate contacts are prevented",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "customer experience manager",
+      "need": "to assign policy-eligible late-order recovery cases and record consent, authorized action, cost and outcome without duplicate contacts",
+      "business_value": "I can review recovery execution and decide whether to change the approved process using recorded outcomes"
     },
     {
       "requirement_id": "REQ-010",
@@ -204,7 +231,10 @@
       "given": "a manually labeled Portuguese review sample exists",
       "when": "a theme model is evaluated",
       "then": "precision and recall by theme and uncertain predictions are reported before production use",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "customer experience manager",
+      "need": "to evaluate Portuguese review themes against a manually labeled sample with precision, recall and uncertain predictions",
+      "business_value": "I can decide whether theme evidence is reliable enough to guide investigation before approving production use"
     },
     {
       "requirement_id": "REQ-011",
@@ -224,7 +254,10 @@
       "given": "a cohort lacks a full observation window",
       "when": "retention is displayed",
       "then": "unobserved periods remain unavailable and observed zero-return periods display zero",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "growth analyst",
+      "need": "to compare customer cohorts over equal calendar follow-up while separating observed zero returns from unobserved periods",
+      "business_value": "I can identify cohorts for further retention investigation without mistaking incomplete follow-up for customer inactivity"
     },
     {
       "requirement_id": "REQ-012",
@@ -245,7 +278,10 @@
       "given": "more than one category is selected",
       "when": "freight share is summarized",
       "then": "total freight is divided by total merchandise plus freight for the same selected items",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "commercial lead",
+      "need": "to compare category item GMV and customer freight charges with freight share calculated from the selected items' summed amounts",
+      "business_value": "I can prioritize category investigations using reconciled commercial exposure without interpreting charges as profit or operating cost"
     },
     {
       "requirement_id": "REQ-013",
@@ -265,7 +301,10 @@
       "given": "a category exceeds an agreed ratio and monetary materiality threshold",
       "when": "the period closes",
       "then": "one investigation is created with supporting amounts, volume and policy version",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "category manager",
+      "need": "to receive one category investigation case when approved freight-share, sample-size and monetary materiality thresholds are met",
+      "business_value": "I can focus review capacity on material freight exposure with the supporting amounts and policy version"
     },
     {
       "requirement_id": "REQ-014",
@@ -286,7 +325,10 @@
       "given": "all-status GMV is selected",
       "when": "the monthly trend is totaled",
       "then": "the result reconciles to the all-item control total and identifies incomplete edge months",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "commercial lead",
+      "need": "to review monthly item GMV reconciled to the selected status population with calendar gaps and incomplete edge months identified",
+      "business_value": "I can assess historical merchandise movement on a consistent basis before requesting further commercial analysis"
     },
     {
       "requirement_id": "REQ-015",
@@ -307,7 +349,11 @@
       "given": "a KPI definition or source version changes",
       "when": "a release is prepared",
       "then": "SQL, evidence, DAX, visual, README and memo identify the same definition and population",
-      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance"
+      "uat_artifact": "docs/14_dashboard_uat.md#final-local-acceptance",
+      "actor": "BI analyst",
+      "need": "to trace each released KPI's version, grain, population and missing-data policy across SQL, evidence, DAX and report acceptance",
+      "business_value": "I can decide whether the analytical release is consistent and withhold a refreshed-baseline claim when controls fail"
     }
-  ]
+  ],
+  "stories_reviewed_on": "2026-12-02"
 }

@@ -46,15 +46,19 @@ All item GMV is R$13,591,643.70 on 98,666 item-bearing orders. Delivered item GM
 
 The decision implication is to name each financial population in reports and reconcile matching filters.
 
-Evidence is [sql/analysis/01_control_totals.sql](../sql/analysis/01_control_totals.sql). The limitation is gMV is transaction merchandise value. Platform revenue, realized profit and seller payout require other fields.
+Evidence is [sql/analysis/01_control_totals.sql](../sql/analysis/01_control_totals.sql). The limitation is GMV is transaction merchandise value. Platform revenue, realized profit and seller payout require other fields.
 
 ## F-06 Payment reconciliation has a material residual
 
 Payment value R$16,008,872.12 exceeds item plus freight R$15,843,553.24 by R$165,318.88.
 
-The decision implication is to inspect per-order residuals and missing payment/item combinations.
+Order-level reconciliation identifies 98,089 matched orders; 775 payment-bearing orders without item rows contribute +R$162,591.95; 367 payment-higher orders contribute +R$3,071.17; 209 payment-lower orders contribute −R$200.78; and one item-bearing order without payment rows contributes −R$143.46. These components reconcile to the R$165,318.88 net difference.
 
-Evidence is [sql/analysis/01_control_totals.sql](../sql/analysis/01_control_totals.sql). The limitation is the residual alone cannot identify refunds, fees or discounts.
+The 775 payment-without-item orders have observed final statuses unavailable (603 orders / R$124,339.02), canceled (164 / R$37,337.87), created (5 / R$688.10), invoiced (2 / R$149.23) and shipped (1 / R$77.73). These statuses do not establish settlement or refund outcomes.
+
+The decision implication is to prioritize payment-without-item records for completeness and transaction-history investigation, then resolve the other unequal or missing records. Obtain payment, refund and settlement references before assigning causes.
+
+Evidence is [sql/analysis/01_control_totals.sql](../sql/analysis/01_control_totals.sql), [reconciliation groups](../evidence/01_control_totals_q07.csv) and [status breakdown](../evidence/07_actual_commercial_controls_q02.csv). The limitation is the residual alone cannot identify refunds, fees or discounts. Missing sides use zero for arithmetic reconciliation only.
 
 ## F-07 Seller volume is concentrated
 
@@ -87,6 +91,14 @@ Order purchases span September 2016–October 2018, with only 16 created orders 
 The decision implication is to flag sparse edge periods and compare complete calendar months.
 
 Evidence is [sql/analysis/04_revenue_category.sql](../sql/analysis/04_revenue_category.sql). The limitation is the snapshot cannot establish whether business demand actually collapsed at the edge.
+
+For an actual comparison that avoids the sparse tail, see the [matched January–June commercial brief](17_commercial_performance.md) and F-11. Matching calendar months does not remove mix changes or certify extract completeness.
+
+## F-11 Matched H1 merchandise growth combines volume and basket changes
+
+January–June item GMV increased from R$2,040,997.16 in 2017 to R$5,635,712.25 in 2018 (+176.13%). Item-bearing orders increased from 14,431 to 41,049 (+184.45%), while aggregate item-order AOV decreased from R$141.43 to R$137.29 (−2.93%). Greater order volume and lower AOV describe the arithmetic of GMV growth; they do not establish its business causes. Customer freight share rose from 13.41% to 14.37% (+0.96 percentage points).
+
+The decision implication is to examine comparable-period category, destination and order mix before interpreting growth quality or freight-charge exposure. Evidence is [actual commercial SQL](../sql/analysis/07_actual_commercial_controls.sql), [H1 results](../evidence/07_actual_commercial_controls_q01.csv) and the [commercial brief](17_commercial_performance.md). All statuses are retained and periods use purchase date. Payments have separate source coverage; these are actual merchandise comparisons, not revenue, budget, cash-flow or profitability results.
 
 ## Finding register maintenance
 

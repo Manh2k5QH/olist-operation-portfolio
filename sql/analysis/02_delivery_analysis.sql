@@ -5,7 +5,7 @@
 --   Q1. What is the late vs on-time review penalty?
 --   Q2. How has the monthly late rate trended over time?
 --   Q3. What is the delivery time distribution?
---   Q4. What is the revenue at risk from late delivery?
+--   Q4. What item GMV is associated with late delivered orders?
 --   Q5. Which states have the highest delivery risk (rate + volume)?
 -- Skills:  CTEs, window functions (LAG, RANK, PERCENT_RANK), CASE, aggregation
 -- ============================================================================
@@ -70,11 +70,11 @@ SELECT
     MIN(delivery_days)            AS min_days,
     MAX(delivery_days)            AS max_days
 FROM mart_order_delivery
-WHERE delivery_days IS NOT NULL AND delivery_days > 0;
+WHERE delivery_days IS NOT NULL AND delivery_days >= 0;
 
 
 -- =========================================
--- Q4: Revenue at Risk from Late Delivery
+-- Q4: Item GMV Associated with Late Delivered Orders
 -- GMV flowing through degraded customer experience
 -- =========================================
 SELECT
