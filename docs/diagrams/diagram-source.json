@@ -2,7 +2,6 @@
   {
     "slug": "data-lineage",
     "title": "Olist analytical provenance",
-    "subtitle": "Implemented paths · independent calculations checked for parity",
     "nodes": [
       {
         "id": "csv",
@@ -180,14 +179,11 @@
         ],
         "dashed": true
       }
-    ],
-    "legend": "Solid = implemented data path    Dashed = independent metric comparison",
-    "note": "Baseline: orders, customers, items, reviews, payments, products, sellers + category translation. Geolocation is excluded. SQL validates results; it does not feed the Power BI model."
+    ]
   },
   {
     "slug": "as-is",
     "title": "Observed order lifecycle",
-    "subtitle": "Historical fields support event analysis · operational controls are unconfirmed",
     "nodes": [
       {
         "id": "purchase",
@@ -360,14 +356,11 @@
         ],
         "dashed": true
       }
-    ],
-    "legend": "Solid = lifecycle sequence    Dashed = analytical link, not an event sequence",
-    "note": "Timestamp completeness and ordering require quality checks. Reviews are not a prerequisite for analysis. Seller preparation, carrier ownership and live exception controls need stakeholder evidence."
+    ]
   },
   {
     "slug": "to-be",
     "title": "Proposed exception pilot",
-    "subtitle": "Design for stakeholder validation · not an implemented operating process",
     "nodes": [
       {
         "id": "feed",
@@ -666,8 +659,6 @@
         ],
         "dashed": true
       }
-    ],
-    "legend": "Solid = proposed case progression    Dashed = monitoring or evaluation feedback",
-    "note": "No at-risk case: evaluate again on the next refresh. A pilot requires live events, capacity and cost capture. Evaluate delivery outcomes with cancellations, unresolved orders and workload as guardrails."
+    ]
   }
 ]

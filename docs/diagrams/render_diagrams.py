@@ -7,14 +7,13 @@ from pathlib import Path
 import html
 import json
 import math
-import textwrap
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(__file__).with_name('diagram-source.json')
-W, H, SCALE = 960, 680, 2
-PAPER, INK, MUTED, ACCENT, RULE = '#F5F7F8', '#20343C', '#526B75', '#FFC928', '#8B9CA3'
+W, H, SCALE = 960, 584, 2
+PAPER, INK, MUTED, RULE = '#FFFFFF', '#000000', '#000000', '#000000'
 FONT = Path('C:/Windows/Fonts')
 
 
@@ -87,13 +86,11 @@ def rounded_path(points, radius=8):
 
 
 def node_style(node):
-    kind = node.get('kind')
-    return (INK, '#FFFFFF') if kind == 'dark' else ((ACCENT, INK) if kind == 'focal' else ('#FFFFFF', INK))
+    return PAPER, INK
 
 
 def text_rows(diagram):
-    yield diagram['title'], 32, 54, 30, 'title', INK, 'start'
-    yield diagram['subtitle'], 32, 90, 16, 'body', MUTED, 'start'
+    yield diagram['title'], 32, 54, 26, 'title', INK, 'start'
     for node in diagram['nodes']:
         x,y,w,h = node['box']
         _, ink = node_style(node)
@@ -105,20 +102,15 @@ def text_rows(diagram):
         if edge.get('label'):
             x,y = edge['label_at']
             yield edge['label'], x,y+4, 12, 'mono', INK, 'middle'
-    yield diagram['legend'], 32, 584, 13, 'body', MUTED, 'start'
-    for i,line in enumerate(textwrap.wrap(diagram['note'], width=105)):
-        yield line, 32, 620+i*20, 14, 'body', MUTED, 'start'
 
 
 def svg_document(diagram):
     slug = diagram['slug']
     esc = html.escape
-    chunks = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{slug}-title {slug}-desc">',
+    chunks = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{slug}-title">',
               f'<title id="{slug}-title">{esc(diagram["title"])}</title>',
-              f'<desc id="{slug}-desc">{esc(diagram["note"])}</desc>',
               f'<defs><marker id="{slug}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="{MUTED}"/></marker></defs>',
-              f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
-              f'<line x1="32" y1="110" x2="928" y2="110" stroke="{ACCENT}" stroke-width="3"/>']
+              f'<rect width="{W}" height="{H}" fill="{PAPER}"/>']
     for edge in diagram['edges']:
         path,_ = rounded_path(edge['points'])
         dash = ' stroke-dasharray="5 4"' if edge.get('dashed') else ''
@@ -136,8 +128,8 @@ def svg_document(diagram):
         else:
             chunks.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{RULE}"{dash}/>')
     for value,x,y,size,role,ink,anchor in text_rows(diagram):
-        family = 'Georgia, serif' if role == 'title' else ('Consolas, monospace' if role == 'mono' else 'Segoe UI, sans-serif')
-        weight = '600' if role == 'bold' else '400'
+        family = 'Consolas, monospace' if role == 'mono' else 'Segoe UI, sans-serif'
+        weight = '600' if role in ('title','bold') else '400'
         chunks.append(f'<text x="{x:g}" y="{y:g}" font-family="{family}" font-size="{size}" font-weight="{weight}" fill="{ink}" text-anchor="{anchor}">{esc(value)}</text>')
     chunks.append('</svg>')
     return '\n'.join(chunks)
@@ -185,18 +177,13 @@ def drawio_document(diagram):
         if edge.get('label'):
             x,y=edge['label_at']; width=len(edge['label'])*7.4+12
             cell(f'label{i}',edge['label'],f'text;align=center;fontFamily=Consolas;fontSize=12;fillColor={PAPER};fontColor={INK};strokeColor=none',x-width/2,y-8,width,16)
-    cell('title',diagram['title'],f'text;align=left;fontFamily=Georgia;fontSize=30;fontColor={INK};strokeColor=none;fillColor=none',32,18,896,44)
-    cell('subtitle',diagram['subtitle'],f'text;align=left;fontFamily=Segoe UI;fontSize=16;fontColor={MUTED};strokeColor=none;fillColor=none',32,66,896,28)
-    cell('rule','',f'fillColor={ACCENT};strokeColor=none',32,108,896,3)
-    cell('legend',diagram['legend'],f'text;align=left;fontFamily=Segoe UI;fontSize=13;fontColor={MUTED};strokeColor=none;fillColor=none',32,566,896,24)
-    cell('note',diagram['note'],f'text;whiteSpace=wrap;align=left;fontFamily=Segoe UI;fontSize=14;fontColor={MUTED};strokeColor=none;fillColor=none',32,600,896,60)
+    cell('title',diagram['title'],f'text;align=left;fontFamily=Segoe UI;fontSize=26;fontStyle=1;fontColor={INK};strokeColor=none;fillColor=none',32,18,896,44)
     return ET.tostring(root,encoding='unicode')
 
 
 def rasterize(diagram, path):
     image = Image.new('RGB',(W*SCALE,H*SCALE),PAPER)
     draw = ImageDraw.Draw(image)
-    draw.line((32*SCALE,110*SCALE,928*SCALE,110*SCALE), fill=ACCENT,width=3*SCALE)
     for edge in diagram['edges']:
         _,points = rounded_path(edge['points'])
         if edge.get('dashed'):
@@ -227,7 +214,7 @@ def rasterize(diagram, path):
         else:
             draw.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=6*SCALE,fill=fill,outline=RULE,width=SCALE)
         # Optionality is always also stated in node text; no color-only meaning.
-    files={'title':'georgia.ttf','bold':'segoeuib.ttf','body':'segoeui.ttf','mono':'consola.ttf'}
+    files={'title':'segoeuib.ttf','bold':'segoeuib.ttf','body':'segoeui.ttf','mono':'consola.ttf'}
     for value,x,y,size,role,ink,anchor in text_rows(diagram):
         font=ImageFont.truetype(str(FONT/files[role]),size*SCALE)
         draw.text((round(x*SCALE),round(y*SCALE)),value,font=font,fill=ink,anchor='ms' if anchor=='middle' else 'ls')

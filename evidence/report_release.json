@@ -189,16 +189,16 @@
   },
   "supplementary_artifacts": {
     "images/diagram-as-is.png": {
-      "sha256": "feab3b66b749dc4da7b181557736dd75937724fb18d7886a1b23b9f01cffe0c7",
-      "bytes": 103549
+      "sha256": "39b1c6c52e15ff8c0d1a62d3f99379c55f9ffd2f2e1e59745b48849638d1c561",
+      "bytes": 55165
     },
     "images/diagram-data-lineage.png": {
-      "sha256": "1d7290733dc800299f7fce12bef4abba95c16f89514973d2f372ea2e2a8810b6",
-      "bytes": 121440
+      "sha256": "6049e509f88369fc2f629a06949d04d98c1ba00ae1773230632cce82c6f832d1",
+      "bytes": 74343
     },
     "images/diagram-to-be.png": {
-      "sha256": "dcb17d2be1f13e0fb53622c42187f80e95b4c48aee872ac77dc2aed99406e691",
-      "bytes": 137289
+      "sha256": "7d2d83e0de77955b4cbce95975a5b6fd6101f2033dcd08d346681ca8b50dd167",
+      "bytes": 89380
     },
     "images/chart-commercial-h1.png": {
       "sha256": "b413364972047acbc3042ce2bc9642664555931e30131b5649149529428d4e32",
@@ -208,5 +208,11 @@
       "sha256": "5e5ed029a0e30ae3cdeb81b423f6f7d9260b3c23d2fc3815f111aaf063071740",
       "bytes": 64994
     }
+  },
+  "diagram_style": {
+    "background": "white",
+    "text_and_lines": "black",
+    "external_notes": false,
+    "updated_at_utc": "2026-12-02T16:25:29.212279+00:00"
   }
 }
