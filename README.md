@@ -45,20 +45,15 @@ The snapshot includes sparse edge months. The [data dictionary](docs/05_data_dic
 
 ## 4. Key findings
 
-1. **Late delivery is associated with lower review scores.** **6,534 of 96,470** eligible orders were late (**6.77%**). Reviewed late orders averaged **2.27/5**, versus **4.29/5** for on-time orders—a **2.02-point gap** supporting further investigation.
-2. **Rate and volume suggest different geographic priorities.** SP recorded **1,820 late orders at 4.49%**; RJ recorded **1,495 at 12.11%**. A pilot should consider both operational scale and delivery risk.
-3. **Recorded payments need reconciliation.** Payments exceed item price plus customer freight by **R$165,318.88**. Of this net difference, **R$162,591.95** relates to 775 payment-bearing orders without item rows. This identifies a source-control investigation, not fees or profit.
-4. **Higher GMV does not mean higher value per order.** Comparing January–June 2018 with the same months in 2017, item GMV increased **176.13%** while item-order AOV fell **2.93%**. See the [actual commercial performance brief](docs/17_commercial_performance.md) for populations, controls and limitations.
-
-![Comparable H1 commercial actuals](images/chart-commercial-h1.png)
-
-The comparison uses observed purchase-date actuals; it is not an actual-versus-budget or profit analysis. The [commercial controls SQL](sql/analysis/07_actual_commercial_controls.sql) and [independent CSV/decimal checks](scripts/check_commercial_evidence.py) reproduce the amounts.
+1. **Delivery risk varies by destination and is associated with lower reviews.** **6,534 of 96,470** eligible orders were late (**6.77%**). Reviewed late orders averaged **2.27/5**, versus **4.29/5** on time. SP had **1,820 late orders at 4.49%**; RJ had **1,495 at 12.11%**. Prioritization needs both volume and rate.
+2. **Recorded payments need reconciliation.** Payments exceed item price plus customer freight by **R$165,318.88**. Of this net difference, **R$162,591.95** relates to 775 payment-bearing orders without item rows. This identifies a source-control investigation, not fees or profit.
+3. **Higher GMV does not mean higher value per order.** Comparing January–June 2018 with the same months in 2017, item GMV increased **176.13%** while item-order AOV fell **2.93%**. See the [commercial brief and charts](docs/17_commercial_performance.md) for comparable-period actuals and payment controls.
 
 ## Dashboard
 
 ![Marketplace overview](images/dashboard-overview.png)
 
-*Actual Power BI Desktop previews captured on 27–28 November. Customer and Delivery previews were recaptured during the latest review. Some chart and table viewports scroll; open the PBIX to inspect the remaining periods and rows.*
+*The overview connects merchandise activity with delivery outcomes and customer experience. Desktop previews were captured on 27–28 November 2026. Some charts and tables scroll; open the PBIX to inspect further periods and rows.*
 
 <details>
 <summary>View the other four report pages</summary>
@@ -91,19 +86,21 @@ The comparison uses observed purchase-date actuals; it is not an actual-versus-b
 
 ## 5. Recommendation
 
-**Assess SP and RJ for a controlled delivery-exception pilot**, provided current-status events, assigned owners and handling capacity are available.
-
-The proposed workflow flags unconfirmed deliveries **3 calendar days before ETA**, subject to operational validation. Compare late delivery outcomes alongside cancellations, review coverage, workload and handling cost before deciding whether to expand. See the [proposed pilot and workflow](docs/11_to_be_process.md).
+1. **Logistics: assess SP and RJ for a controlled delivery-exception pilot.** Proceed only with current-status events, assigned owners, handling capacity and an agreed comparator. The proposed **3-day pre-ETA** trigger requires operational validation; monitor cancellations, workload and handling cost alongside late rate. See the [pilot design](docs/11_to_be_process.md).
+2. **Data and payment operations: investigate the 775 payment-without-item orders first.** Confirm item completeness and obtain status, refund and settlement records before attributing the differences to accounting or commercial causes.
+3. **Commercial: examine the lower H1 AOV before proposing growth actions.** Compare category and destination mix using the same purchase periods and status scope, with weighted totals. The current comparison does not establish the cause of the change. See the [commercial investigation](docs/17_commercial_performance.md#actions-and-information-needed).
 
 ## 6. Known limitations
 
 - **Historical, final-status data:** live intervention requires current events and operational validation of the calendar-date promise assumption.
 - **Association rather than causation:** the review gap does not establish intervention effects or responsibility for a seller or carrier.
-- **Incomplete economics:** GMV, payments and customer freight charges do not establish profit, actual delivery cost or pilot savings.
+- **Incomplete financial coverage:** GMV, payments and customer freight charges do not establish platform revenue, operating cost, profit or pilot savings. Budgets and settlement timing are absent; no P&L, budget comparison or ROI is claimed.
 - **Unequal coverage:** sparse months, small samples, missing reviews and different customer observation windows affect comparisons. Stakeholder roles and approvals are portfolio simulations.
-- **Financial-planning scope:** no source budget, operating-cost ledger, recognized platform revenue or settlement calendar is supplied. This case demonstrates actual reporting and controls; it does not demonstrate P&L, budget variance, forecasting, ROI or SaaS unit economics.
 
-## Project deliverables
+<details>
+<summary>Supporting BA deliverables and verification</summary>
+
+### Project deliverables
 
 - [Problem statement](docs/01_problem_statement.md) and [executive memo](docs/12_executive_memo.pdf).
 - [Business requirements](docs/07_BRD.md), [user stories](docs/08_user_stories.md) and [traceability matrix](docs/10_RTM.md).
@@ -112,9 +109,11 @@ The proposed workflow flags unconfirmed deliveries **3 calendar days before ETA*
 - [Actual commercial performance and payment reconciliation](docs/17_commercial_performance.md), with comparable-period commentary and source-control actions.
 - [Decision and acceptance pack](docs/19_decision_and_acceptance.md): assessed alternatives, proposed decisions, nonfunctional requirements and launch gates.
 
-## Validation
+### Verification
 
 **33 SQL queries, raw-CSV monetary controls and BA consistency checks passed in the 2 December review.** All nine source hashes match the prior snapshot. The current PBIX's 27 measures and headline amounts were read back independently. The **26 native SQL–DAX engine comparisons and relocated Desktop refresh were executed on 27 November**; they were not rerun in December. See [executed UAT](docs/14_dashboard_uat.md), [dated verification](evidence/acceptance/review-2026-12-02.json) and the [analytical review](docs/18_analytical_review.md). [Operational readiness](docs/16_operational_handoff.md) remains separate.
+
+</details>
 
 ## How to view and run
 
